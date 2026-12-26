@@ -48,11 +48,22 @@ Rows 9 and 10 hold 16 individual clockwise `22.5°` head-turn poses starting at 
 | 9 | 0° up | 22.5° | 45° | 67.5° | 90° right | 112.5° | 135° | 157.5° |
 | 10 | 180° down | 202.5° | 225° | 247.5° | 270° left | 292.5° | 315° | 337.5° |
 
-## Create or update in ChatGPT Pets
+## Automatic Setup with ChatGPT or Codex
 
-1. Download [**Donut.png**](Donut.png) and inspect the motion previews in `animations/` and `previews/`.
+If you send **`https://github.com/hr632/donut`** directly to **ChatGPT** (Work mode with the Pets connector) or **Codex**, the agent will read [**AGENTS.md**](AGENTS.md) and [**costumes/manifest.json**](costumes/manifest.json) to install Donut and configure automatic seasonal costume updates.
+
+### Copy-paste prompt for ChatGPT / Codex
+> Set up Donut from `https://github.com/hr632/donut` following `AGENTS.md`: install Donut as my active ChatGPT Pet, and set up the recurring scheduled task to check the repo for seasonal costumes and sprite updates.
+
+### What the agent does automatically
+1. **Installs Donut without duplicates:** Reads [`costumes/manifest.json`](costumes/manifest.json) to resolve today's active sheet (defaulting to [`Donut.png`](Donut.png), or an enabled seasonal costume matching today's `MM-DD` date), verifies the SHA-256, checks `list_pets`, runs `validate_pet_spritesheet` → `prepare_pet_upload` → `create_pet` (or `update_pet` if Donut already exists), and activates Donut via `select_pet`.
+2. **Schedules seasonal costume & repo syncs:** Creates a recurring **Scheduled Task / Codex Automation** (weekly or daily) that revisits `https://github.com/hr632/donut`, checks [`costumes/manifest.json`](costumes/manifest.json) against Donut's currently installed sprite sheet (`get_pet_download_link` SHA-256), skips quietly when unchanged, and calls `update_pet` on Donut's durable `pet_id` whenever a seasonal costume window begins (e.g., Strawberry Bandana, Green Karakusa Swirl Bandana, or Winter Holiday) or an updated `Donut.png` is pushed to `main`.
+
+## Manual create or update
+
+1. Download [**Donut.png**](Donut.png) (`https://raw.githubusercontent.com/hr632/donut/main/Donut.png`) and inspect the motion previews in `animations/` and `previews/`.
 2. Validate the exact file with `scripts/validate_atlas.py` or the ChatGPT Pets connector's `validate_pet_spritesheet` (`valid: true`, `errors: []`).
-3. Use `prepare_pet_upload` to transfer the validated bytes, then call `create_pet` (or `update_pet` when updating Donut's existing pet ID).
+3. Use `prepare_pet_upload` to transfer the validated bytes, then call `create_pet` (or `update_pet` with Donut's existing `pet_id` to keep his identity across updates and costumes).
 4. Confirm Donut is selected in ChatGPT.
 
 This copy of `Donut.png` is `2,239,925` bytes. Its SHA-256 is `abdaceac49fcece5c9e47a65b58464e9706309dde31612afec68462c9e80ea27`.

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "pet": {
+    "name": "Donut",
+    "repository": "https://github.com/hr632/donut",
+    "raw_base_url": "https://raw.githubusercontent.com/hr632/donut/main",
+    "default_description": "Light-coffee Shiba Inu resting at his owner's feet staring straight up with big googly eyes, happiest with his orange carrot chew toy."
+  },
+  "override_costume_id": null,
+  "default": {
+    "id": "classic",
+    "label": "Classic Donut",
+    "path": "Donut.png",
+    "bytes": 2239925,
+    "sha256": "abdaceac49fcece5c9e47a65b58464e9706309dde31612afec68462c9e80ea27",
+    "description": "Light-coffee Shiba Inu resting at his owner's feet staring straight up with big googly eyes, happiest with his orange carrot chew toy."
+  },
+  "seasons": [
+    {
+      "id": "spring-strawberry-bandana",
+      "label": "Strawberry Bandana (Spring / Early Summer)",
+      "enabled": false,
+      "start_mmdd": "03-20",
+      "end_mmdd": "06-20",
+      "path": "costumes/spring-strawberry-bandana/Donut.png",
+      "bytes": null,
+      "sha256": null,
+      "description": "Donut wearing his white strawberry bandana, resting at his owner's feet with big googly eyes and his carrot chew toy."
+    },
+    {
+      "id": "autumn-karakusa-bandana",
+      "label": "Green Karakusa Swirl Bandana (Autumn)",
+      "enabled": false,
+      "start_mmdd": "09-22",
+      "end_mmdd": "11-30",
+      "path": "costumes/autumn-karakusa-bandana/Donut.png",
+      "bytes": null,
+      "sha256": null,
+      "description": "Donut wearing his green karakusa swirl bandana, resting at his owner's feet with big googly eyes and his carrot chew toy."
+    },
+    {
+      "id": "winter-holiday",
+      "label": "Winter & Holiday Cozy Outfit",
+      "enabled": false,
+      "start_mmdd": "12-01",
+      "end_mmdd": "01-05",
+      "path": "costumes/winter-holiday/Donut.png",
+      "bytes": null,
+      "sha256": null,
+      "description": "Donut in his cozy winter holiday costume, staring straight up with big googly eyes and playing with his carrot chew toy."
+    }
+  ]
+}
